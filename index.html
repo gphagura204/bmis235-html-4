@@ -2,201 +2,102 @@
 <!--
   Author: Nihal
   GU username: gphagura
-  Course: BMIS 235 - HTML-4 (Path 3: Full build)
-  A beginner learning tool for ONE concept from HTML-3:
-  the stylesheet (one styles.css file styles every page that links to it).
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  ACCT 261 Formula Finder: tools for matching word problems to the right formula.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Nihal">
-<title>One File, Every Page</title>
+<title>Formula Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="learn.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <p class="kicker">BMIS 235 · HTML-4 learning tool</p>
-    <h1>One File, Every Page</h1>
-    <p class="lede">Learn how a single file called <strong>styles.css</strong> controls the look of your whole website. No coding experience needed.</p>
+    <p class="kicker">BMIS 235 · HTML-4 · Built for ACCT 261</p>
+    <h1>Formula Finder</h1>
+    <nav class="menu" aria-label="Site menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="drill.html">Which Formula?</a>
+      <a href="match.html">Formula Match</a>
+      <a href="cards.html">Flashcards</a>
+      <a href="clues.html">Clue Guide</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ===== THE BIG IDEA ===== -->
-  <section class="card">
-    <h2>The big idea</h2>
-    <ol class="idea">
-      <li>
-        <span class="num">1</span>
-        <div><strong>A website is a few pages.</strong> Each page is its own file, like <code>index.html</code> (the home page) or <code>tokyo.html</code>.</div>
-      </li>
-      <li>
-        <span class="num">2</span>
-        <div><strong>The look lives in one separate file: <code>styles.css</code>.</strong> Colors, fonts and sizes all go there, not in the pages.</div>
-      </li>
-      <li>
-        <span class="num">3</span>
-        <div><strong>Each page has one line that says "use styles.css."</strong> It goes near the top of the page:
-          <pre class="code">&lt;link rel="stylesheet" href="styles.css"&gt;</pre>
-        </div>
-      </li>
-    </ol>
-    <div class="result">
-      <p>✅ <strong>Change styles.css once, and every page with that line changes.</strong></p>
-      <p>❌ <strong>A page without that line (or with a typo in it) looks plain:</strong> white background, black text, blue underlined links. That's the browser's default look.</p>
-    </div>
-
-    <details class="words">
-      <summary>📘 Words to know</summary>
-      <dl>
-        <dt>Page / .html file</dt><dd>One page of your website, for example <code>tokyo.html</code>.</dd>
-        <dt>Stylesheet / .css file</dt><dd>The file that holds your site's look. Ours is called <code>styles.css</code>.</dd>
-        <dt>The link line</dt><dd><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>. It connects a page to the stylesheet.</dd>
-        <dt>rel="stylesheet"</dt><dd>Tells the browser "this file is a stylesheet."</dd>
-        <dt>href="styles.css"</dt><dd>Tells the browser which file. The name must match the real file exactly.</dd>
-        <dt>&lt;head&gt;</dt><dd>The top section of a page that visitors don't see. The link line goes here.</dd>
-      </dl>
-    </details>
+  <!-- ===== THE PROBLEM: Nihal's own words, word for word ===== -->
+  <section class="block problem" aria-labelledby="problemHead">
+    <h2 id="problemHead">The Problem</h2>
+    <dl class="lines">
+      <dt>The problem:</dt>
+      <dd><span class="todo">what exactly is hard, naming ACCT 261 and the concept.</span></dd>
+      <dt>How I know it's real:</dt>
+      <dd><span class="todo">your evidence: a grade, points lost, the same mistake on several problems, hours stuck.</span></dd>
+      <dt>What "fixed" looks like:</dt>
+      <dd><span class="todo">how you'd know the tools helped.</span></dd>
+    </dl>
   </section>
 
-  <section aria-label="Choose how to learn">
-    <h2 class="label">Pick how you want to learn it</h2>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tab-see" aria-controls="panel-see" aria-selected="true">👀 See it</button>
-      <button role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false">🛠️ Practice</button>
-      <button role="tab" id="tab-listen" aria-controls="panel-listen" aria-selected="false">🎧 Listen</button>
-    </div>
-  </section>
-
-  <!-- ===================== SEE ===================== -->
-  <section id="panel-see" role="tabpanel" aria-labelledby="tab-see" class="panel">
-    <h2>See it: one stylesheet, four pages</h2>
-    <div class="trythis">
-      <strong>Try this:</strong>
-      <ol>
-        <li>Change the <b>background color</b> on the left. Watch all four pages change at once.</li>
-        <li>Under the Tokyo page, switch it to <b>"No link line."</b> It goes plain.</li>
-        <li>Change the color again. Tokyo doesn't change, because it isn't connected anymore.</li>
-      </ol>
-    </div>
-
-    <div class="sheet-layout">
-      <div class="cssfile">
-        <div class="filetab">styles.css</div>
-        <div class="sheet-controls">
-          <label>Background color
-            <select id="ssBg">
-              <option value="#06224f">Navy</option>
-              <option value="#fff7e6">Cream</option>
-              <option value="#1f3d2b">Forest green</option>
-              <option value="#3b1f4a">Plum</option>
-            </select>
-          </label>
-          <label>Text color
-            <select id="ssColor">
-              <option value="#ebe9df">Off-white</option>
-              <option value="#222222">Charcoal</option>
-              <option value="#ffd166">Yellow</option>
-            </select>
-          </label>
-          <label>Font
-            <select id="ssFont">
-              <option value="'Bungee', 'Arial Black', sans-serif">Bungee (bold)</option>
-              <option value="Georgia, serif">Georgia (classic)</option>
-              <option value="'Inter', Arial, sans-serif">Inter (clean)</option>
-            </select>
-          </label>
-          <label>Accent color (lines and links)
-            <select id="ssAccent">
-              <option value="#d4a359">Gold</option>
-              <option value="#ef476f">Pink</option>
-              <option value="#06d6a0">Mint</option>
-            </select>
-          </label>
-        </div>
-        <details class="peek">
-          <summary>Peek at the code in styles.css</summary>
-          <pre class="code" id="ssCode"></pre>
-        </details>
-      </div>
-      <div class="minis" id="minis"></div>
+  <!-- ===== MY TOOLS ===== -->
+  <section class="block" aria-labelledby="toolsHead">
+    <h2 id="toolsHead">My Tools</h2>
+    <div class="tools">
+      <article class="tool">
+        <h3><a href="drill.html">🎯 Which Formula?</a></h3>
+        <p>Multiple choice. Read a word problem and pick the formula before doing any math. Then the clue words light up and you see the worked answer. Scores are saved so you can compare before and after.</p>
+        <p><span class="todo">why this should help with your problem.</span></p>
+        <a class="btn go" href="drill.html">Start practicing →</a>
+      </article>
+      <article class="tool">
+        <h3><a href="match.html">🧩 Formula Match</a></h3>
+        <p>Pairs game. Match each question to its formula, in rounds built from formulas that look alike (break-even vs target profit, units vs dollars, planning vs flexible budget).</p>
+        <p><span class="todo">why this should help with your problem.</span></p>
+        <a class="btn go" href="match.html">Play →</a>
+      </article>
+      <article class="tool">
+        <h3><a href="cards.html">🃏 Flashcards</a></h3>
+        <p>See the situation, name the formula, flip to check. Cards you miss come back at the end of the deck.</p>
+        <p><span class="todo">why this should help with your problem.</span></p>
+        <a class="btn go" href="cards.html">Study →</a>
+      </article>
+      <article class="tool">
+        <h3><a href="clues.html">🔎 Clue Guide</a></h3>
+        <p>Reference page: every Chapter 6 and 9 formula with its clue words, a t-shirt or hotel example, and a table of the big mix-ups.</p>
+        <p><span class="todo">why this should help with your problem.</span></p>
+        <a class="btn go" href="clues.html">Open →</a>
+      </article>
     </div>
   </section>
 
-  <!-- ===================== PRACTICE ===================== -->
-  <section id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" class="panel" hidden>
-    <h2>Practice</h2>
-    <div class="subtabs">
-      <button class="sub active" data-sub="pr-fix">Fix the plain page</button>
-      <button class="sub" data-sub="pr-quiz">Quick quiz</button>
-    </div>
-
-    <div id="pr-fix" class="subpanel">
-      <div class="gamebar"><span id="fixRound"></span><span id="fixScore"></span></div>
-      <p id="fixPrompt" class="prompt"></p>
-      <div class="two">
-        <div>
-          <p class="mini-h">The top of the page (its &lt;head&gt;):</p>
-          <pre class="code" id="fixCode"></pre>
-        </div>
-        <div>
-          <p class="mini-h">What the page looks like:</p>
-          <div class="preview" id="fixPreview"></div>
-        </div>
-      </div>
-      <p class="mini-h">Which fix is right?</p>
-      <div class="options" id="fixOptions"></div>
-      <div class="feedback" id="fixFeedback" aria-live="polite"></div>
-      <button class="btn" id="fixNext" hidden>Next page →</button>
-    </div>
-
-    <div id="pr-quiz" class="subpanel" hidden>
-      <div id="quizBox" class="quiz"></div>
-    </div>
-  </section>
-
-  <!-- ===================== LISTEN ===================== -->
-  <section id="panel-listen" role="tabpanel" aria-labelledby="tab-listen" class="panel" hidden>
-    <h2>Listen: turn this into a podcast</h2>
-    <p><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> is a free Google tool that can turn notes into a short podcast-style audio explainer. Pick a question (or type your own), then follow the steps.</p>
-
-    <div class="presets" id="listenPresets"></div>
-    <label class="field">
-      <span>My question</span>
-      <input id="listenInput" type="text">
-    </label>
-
-    <ol class="steps">
-      <li>Open NotebookLM and click <strong>New notebook</strong>.</li>
-      <li>Add a source → choose <strong>Copied text</strong> → paste <strong>Box A</strong>.</li>
-      <li>In the <strong>Audio Overview</strong> box, click <strong>Customize</strong> → paste <strong>Box B</strong> → <strong>Generate</strong>.</li>
-    </ol>
-
-    <div class="two">
-      <div class="copybox">
-        <div class="copyhead"><strong>Box A · The notes</strong><button class="btn small" data-copy="listenSource">Copy</button></div>
-        <textarea id="listenSource" readonly rows="12"></textarea>
-      </div>
-      <div class="copybox">
-        <div class="copyhead"><strong>Box B · Instructions for the hosts</strong><button class="btn small" data-copy="listenPrompt">Copy</button></div>
-        <textarea id="listenPrompt" readonly rows="12"></textarea>
-      </div>
-    </div>
+  <!-- ===== DID IT WORK?: Nihal's own words ===== -->
+  <section class="block" aria-labelledby="workHead">
+    <h2 id="workHead">Did It Work?</h2>
+    <dl class="lines">
+      <dt>How I used it:</dt>
+      <dd><span class="todo">when and how you studied with the tools.</span></dd>
+      <dt>Did it fix the problem? How do I know:</dt>
+      <dd><span class="todo">compare your first and later "Which Formula?" scores, your next quiz or exam, honestly.</span></dd>
+      <dt>Tested by, and what I changed:</dt>
+      <dd><span class="todo">classmate's first name, what they found, the change you made.</span></dd>
+      <dt>What I decided vs what AI built:</dt>
+      <dd><span class="todo">what you chose (the problem, the tools, the checks) vs what Claude built.</span></dd>
+    </dl>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">Built by Nihal · BMIS 235 · HTML-4</div>
+<footer>
+  <div class="wrap">Built by Nihal · BMIS 235 · Content from the ACCT 261 Exam 2 study guide and t-shirt company CVP packet.</div>
 </footer>
 
-<script src="learn.js"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Author: Nihal
+  GU username: gphagura
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nihal">
+<title>Flashcards · Formula Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">ACCT 261 · Formula Finder</p>
+    <h1>Flashcards</h1>
+    <p>See the situation, name the formula, flip to check. Cards you miss come back at the end.</p>
+    <nav class="menu" aria-label="Site menu">
+      <a href="index.html">Home</a>
+      <a href="drill.html">Which Formula?</a>
+      <a href="match.html">Formula Match</a>
+      <a href="cards.html" aria-current="page">Flashcards</a>
+      <a href="clues.html">Clue Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-label="Flashcards">
+    <div class="row">
+      <button class="btn" data-mode="situation">Situation → formula</button>
+      <button class="btn ghost" data-mode="name">Name → formula</button>
+      <span class="small" id="fcCount"></span>
+    </div>
+    <div class="flashcard" id="flash" aria-live="polite"></div>
+    <div class="row">
+      <button class="btn" id="fcFlip">Flip card</button>
+      <span id="fcActions" hidden>
+        <button class="btn" id="fcGot">✓ Got it</button>
+        <button class="btn ghost" id="fcAgain">↺ Show again later</button>
+      </span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Nihal · BMIS 235 · Content from the ACCT 261 Exam 2 study guide and t-shirt company CVP packet. Formulas tagged "verify" aren't on packet pages 1–4.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

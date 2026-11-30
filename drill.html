@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  Author: Nihal
+  GU username: gphagura
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nihal">
+<title>Which Formula? · Formula Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">ACCT 261 · Formula Finder</p>
+    <h1>Which Formula?</h1>
+    <p>Read the word problem. Pick the formula before you do any math.</p>
+    <nav class="menu" aria-label="Site menu">
+      <a href="index.html">Home</a>
+      <a href="drill.html" aria-current="page">Which Formula?</a>
+      <a href="match.html">Formula Match</a>
+      <a href="cards.html">Flashcards</a>
+      <a href="clues.html">Clue Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-label="Practice problem">
+    <div id="drill"></div>
+  </section>
+  <section class="block" aria-labelledby="logHead">
+    <h2 id="logHead">My score log</h2>
+    <p class="small">Your first saved score is your "before." Save one again after you've studied with the tools, and compare.</p>
+    <div id="logBox"></div>
+    <p><button class="btn ghost" id="clearLog">Clear log</button></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Nihal · BMIS 235 · Content from the ACCT 261 Exam 2 study guide and t-shirt company CVP packet. Formulas tagged "verify" aren't on packet pages 1–4.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

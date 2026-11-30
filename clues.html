@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  Author: Nihal
+  GU username: gphagura
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nihal">
+<title>Clue Guide · Formula Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">ACCT 261 · Formula Finder</p>
+    <h1>Clue Guide</h1>
+    <p>Every formula from the Exam 2 study guide: what the question wants, the clue words, and what it gets mixed up with.</p>
+    <nav class="menu" aria-label="Site menu">
+      <a href="index.html">Home</a>
+      <a href="drill.html">Which Formula?</a>
+      <a href="match.html">Formula Match</a>
+      <a href="cards.html">Flashcards</a>
+      <a href="clues.html" aria-current="page">Clue Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="pairsHead">
+    <h2 id="pairsHead">The big mix-ups</h2>
+    <div class="scroll">
+      <table class="pairs">
+        <thead><tr><th>If the question asks for…</th><th>Divide by / use…</th><th>Not…</th></tr></thead>
+        <tbody>
+          <tr><td><strong>units</strong> (how many t-shirts)</td><td>Unit CM ($6)</td><td>the CM ratio (that gives dollars)</td></tr>
+          <tr><td><strong>sales dollars</strong></td><td>CM ratio (25%)</td><td>unit CM (that gives units)</td></tr>
+          <tr><td><strong>$0 profit</strong> (break even)</td><td>Fixed expenses on top</td><td>adding a target profit</td></tr>
+          <tr><td><strong>a specific profit</strong> (target)</td><td>Target profit + Fixed expenses on top</td><td>fixed expenses alone</td></tr>
+          <tr><td>profit change when sales rise by <strong>$</strong></td><td>CM ratio × increase in sales $</td><td>operating leverage</td></tr>
+          <tr><td>profit change when sales rise by <strong>%</strong></td><td>DOL × % increase in sales</td><td>the CM ratio</td></tr>
+          <tr><td>margin of safety in <strong>$</strong></td><td>Total sales − Break-even sales</td><td>dividing</td></tr>
+          <tr><td>margin of safety as a <strong>%</strong></td><td>MOS $ ÷ Total sales</td><td>the CM ratio</td></tr>
+          <tr><td>budget <strong>before</strong> the period (expected activity)</td><td>Planning budget</td><td>the flexible budget</td></tr>
+          <tr><td>what costs <strong>should have been</strong> (actual activity)</td><td>Flexible budget, and compare actual results to this</td><td>the planning budget</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="behHead">
+    <h2 id="behHead">Cost behavior (within the relevant range)</h2>
+    <div class="scroll">
+      <table class="pairs">
+        <thead><tr><th>When activity goes up…</th><th>Variable costs</th><th>Fixed costs</th></tr></thead>
+        <tbody>
+          <tr><td>Total amount</td><td>Goes up ($11 × more shirts)</td><td>Stays the same ($1,200)</td></tr>
+          <tr><td>Per-unit amount</td><td>Stays the same ($11 each)</td><td>Goes down ($1,200 ÷ more shirts)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="allHead">
+    <h2 id="allHead">Every formula</h2>
+    <div class="filters">
+      <button class="btn" data-filter="all">All</button>
+      <button class="btn ghost" data-filter="6">Chapter 6 · CVP</button>
+      <button class="btn ghost" data-filter="9">Chapter 9 · Budgets</button>
+    </div>
+    <div class="cards" id="clueCards"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Nihal · BMIS 235 · Content from the ACCT 261 Exam 2 study guide and t-shirt company CVP packet. Formulas tagged "verify" aren't on packet pages 1–4.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
