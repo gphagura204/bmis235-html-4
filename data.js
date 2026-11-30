@@ -167,3 +167,31 @@ function formulaById(id) {
   for (var i = 0; i < FORMULAS.length; i++) if (FORMULAS[i].id === id) return FORMULAS[i];
   return null;
 }
+
+/* Equation layouts for display. A string is a term, '−' '×' '+' are operators,
+   {n, d} is a fraction (numerator over denominator). "ex" is the worked t-shirt / hotel example. */
+var EQ = {
+  ucm:  { eq: ['Selling price per unit', '−', 'Variable expenses per unit'], ex: { parts: ['$24', '−', '$18'], ans: '$6 per t-shirt' } },
+  cmr:  { eq: [{ n: 'Contribution margin', d: 'Sales' }], alt: [{ n: 'Unit CM', d: 'Selling price per unit' }], ex: { parts: [{ n: '$6', d: '$24' }], ans: '25%' } },
+  beu:  { eq: [{ n: 'Fixed expenses', d: 'Unit CM' }], ex: { parts: [{ n: '$1,200', d: '$6' }], ans: '200 t-shirts' } },
+  bed:  { eq: [{ n: 'Fixed expenses', d: 'CM ratio' }], ex: { parts: [{ n: '$1,200', d: '25%' }], ans: '$4,800' } },
+  tpu:  { eq: [{ n: 'Target profit + Fixed expenses', d: 'Unit CM' }], ex: { parts: [{ n: '$10,000 + $1,200', d: '$6' }], ans: '1,866.67 → 1,867 t-shirts' } },
+  tpd:  { eq: [{ n: 'Target profit + Fixed expenses', d: 'CM ratio' }], ex: { parts: [{ n: '$10,000 + $1,200', d: '25%' }], ans: '$44,800' } },
+  cmi:  { eq: ['CM ratio', '×', 'Increase in sales $'], ex: { parts: ['25%', '×', '$2,400'], ans: '$600 more CM' } },
+  mosd: { eq: ['Total sales', '−', 'Break-even sales'], ex: { parts: ['$24,000', '−', '$4,800'], ans: '$19,200' } },
+  mosp: { eq: [{ n: 'Margin of safety ($)', d: 'Total sales' }], ex: { parts: [{ n: '$19,200', d: '$24,000' }], ans: '80%' } },
+  dol:  { eq: [{ n: 'Contribution margin', d: 'Net operating income' }], ex: { parts: [{ n: '$6,000', d: '$4,800' }], ans: '1.25' } },
+  pinc: { eq: ['Degree of operating leverage', '×', '% increase in sales'], ex: { parts: ['1.25', '×', '10%'], ans: '12.5% more profit' } },
+  plan: { eq: ['Budget formula', '×', 'Planned activity'], ex: { parts: ['$3', '×', '1,000 expected stays'], ans: '$3,000' } },
+  flex: { eq: ['Budget formula', '×', 'Actual activity'], ex: { parts: ['$3', '×', '2,000 actual stays'], ans: '$6,000' } },
+  var:  { eq: ['Actual', '−', 'Flexible budget'], ex: { parts: ['$6,400', '−', '$6,000'], ans: '$400 U' } }
+};
+
+/* Groups for the Clue Guide */
+var GROUPS = [
+  { ch: 6, title: 'The building blocks', note: 'You need these first. Most other formulas divide by one of them.', ids: ['ucm', 'cmr'] },
+  { ch: 6, title: 'Break-even and target profit', note: 'Units → divide by unit CM. Dollars → divide by CM ratio. Target profit → add it on top.', ids: ['beu', 'bed', 'tpu', 'tpd'] },
+  { ch: 6, title: 'When sales change', note: 'Sales up by dollars → CM ratio. Sales up by a percent → operating leverage.', ids: ['cmi', 'dol', 'pinc'] },
+  { ch: 6, title: 'Margin of safety', note: 'How much sales could fall before a loss: in dollars, or as a percent.', ids: ['mosd', 'mosp'] },
+  { ch: 9, title: 'Budgets and variances', note: 'Before the period → planning budget. After, with actual activity → flexible budget. Compare actual to flexible.', ids: ['plan', 'flex', 'var'] }
+];

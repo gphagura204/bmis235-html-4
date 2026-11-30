@@ -20,6 +20,26 @@
   }
   function load(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  var OPS = { '−': 1, '×': 1, '+': 1, '÷': 1 };
+  function renderParts(parts) {
+    return parts.map(function (p) {
+      if (typeof p === 'string') return OPS[p] ? '<span class="op">' + p + '</span>' : '<span class="term">' + esc(p) + '</span>';
+      return '<span class="frac"><span class="num">' + esc(p.n) + '</span><span class="den">' + esc(p.d) + '</span></span>';
+    }).join('');
+  }
+  // The formula as an equation: Name = ...
+  function renderEq(f, opts) {
+    var e = EQ[f.id];
+    var html = '<div class="eq' + (opts && opts.small ? ' small-eq' : '') + '">' +
+      (opts && opts.noName ? '' : '<span class="lhs">' + esc(f.name) + '</span><span class="op">=</span>') + renderParts(e.eq) + '</div>';
+    if (e.alt && !(opts && opts.noAlt)) html += '<div class="eq alt' + (opts && opts.small ? ' small-eq' : '') + '"><span class="or">or</span>' + renderParts(e.alt) + '</div>';
+    return html;
+  }
+  // The worked example: numbers = answer
+  function renderEx(f) {
+    var e = EQ[f.id].ex;
+    return '<div class="eq ex">' + renderParts(e.parts) + '<span class="op">=</span><span class="ans">' + esc(e.ans) + '</span></div>';
+  }
   function verifyTag(f) { return f.verify ? '<span class="verify" title="Not on pages 1-4 of the t-shirt packet. Check it against the rest of the packet or Worksheet #2.">verify</span>' : ''; }
 
   /* =====================================================================
@@ -27,21 +47,28 @@
      ===================================================================== */
   var cardsBox = $('#clueCards');
   if (cardsBox) {
-    cardsBox.innerHTML = FORMULAS.map(function (f) {
-      return '<article class="card" id="' + f.id + '" data-ch="' + f.ch + '">' +
-        '<span class="ch">Ch. ' + f.ch + '</span><h3>' + esc(f.name) + verifyTag(f) + '</h3>' +
-        '<p class="asks">The question wants: ' + esc(f.asks) + '</p>' +
-        '<div class="f">' + esc(f.formula) + '</div>' +
-        '<div class="chips">' + f.clues.map(function (c) { return '<span class="chip">"' + esc(c) + '"</span>'; }).join('') + '</div>' +
-        '<p class="ex">Example: ' + esc(f.example) + '</p>' +
-        '<p class="mix">Don\'t mix up with: ' + f.mix.map(function (id) { var m = formulaById(id); return '<a href="#' + id + '">' + esc(m.name) + '</a>'; }).join(', ') + '</p>' +
-        '</article>';
+    $('#jump').innerHTML = GROUPS.map(function (g, i) { return '<a href="#g' + i + '">' + esc(g.title) + '</a>'; }).join('');
+    cardsBox.innerHTML = GROUPS.map(function (g, i) {
+      return '<section class="group" id="g' + i + '" data-ch="' + g.ch + '">' +
+        '<div class="group-head"><span class="ch">Chapter ' + g.ch + '</span><h2>' + esc(g.title) + '</h2><p>' + esc(g.note) + '</p></div>' +
+        '<div class="cards">' + g.ids.map(function (id) {
+          var f = formulaById(id);
+          return '<article class="card" id="' + f.id + '">' +
+            '<h3>' + esc(f.name) + verifyTag(f) + '</h3>' +
+            '<div class="formula-box">' + renderEq(f, { noName: true }) + '</div>' +
+            '<dl class="facts">' +
+              '<dt>Use it when the question wants</dt><dd>' + esc(f.asks) + '</dd>' +
+              '<dt>Clue words</dt><dd class="chips">' + f.clues.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</dd>' +
+              '<dt>Example</dt><dd>' + renderEx(f) + '</dd>' +
+              '<dt>Don\'t mix up with</dt><dd class="chips">' + f.mix.map(function (m) { return '<a class="chip link" href="#' + m + '">' + esc(formulaById(m).name) + '</a>'; }).join('') + '</dd>' +
+            '</dl></article>';
+        }).join('') + '</div></section>';
     }).join('');
     $all('[data-filter]').forEach(function (b) {
       b.addEventListener('click', function () {
         var ch = b.getAttribute('data-filter');
         $all('[data-filter]').forEach(function (o) { o.classList.toggle('ghost', o !== b); });
-        $all('.card', cardsBox).forEach(function (c) { c.hidden = ch !== 'all' && c.getAttribute('data-ch') !== ch; });
+        $all('.group', cardsBox).forEach(function (g) { g.hidden = ch !== 'all' && g.getAttribute('data-ch') !== ch; });
       });
     });
   }
@@ -103,8 +130,8 @@
             $('.qtext', drill).innerHTML = highlight(p.text, p.clues);
             $('.fb', drill).innerHTML =
               '<div class="box good"><strong>' + (tried ? 'Got it.' : 'Correct!') + '</strong> The highlighted words are your clues. This problem wants: ' + esc(right.asks) +
-              '<br><span class="f">' + esc(right.name) + ' = ' + esc(right.formula) + '</span>' + verifyTag(right) +
-              '<br><strong>Worked answer:</strong> ' + esc(p.work) + '</div>' +
+              verifyTag(right) + '<div class="formula-box">' + renderEq(right) + '</div>' +
+              '<strong>Worked answer:</strong> ' + esc(p.work) + '</div>' +
               '<button class="btn" id="nextQ">' + (st.i + 1 < st.list.length ? 'Next problem →' : 'See my score') + '</button>';
             $('#nextQ').addEventListener('click', function () { st.i++; show(); });
             $('#nextQ').focus();
@@ -170,7 +197,7 @@
         '<div class="two-col"><div class="col" aria-label="Questions">' +
         left.map(function (id) { return '<button class="pick q" data-id="' + id + '">' + esc(formulaById(id).asks) + '</button>'; }).join('') +
         '</div><div class="col" aria-label="Formulas">' +
-        right.map(function (id) { var f = formulaById(id); return '<button class="pick a" data-id="' + id + '"><strong>' + esc(f.name) + '</strong><br><span class="small">' + esc(f.formula) + '</span></button>'; }).join('') +
+        right.map(function (id) { var f = formulaById(id); return '<button class="pick a" data-id="' + id + '"><strong>' + esc(f.name) + '</strong>' + renderEq(f, { noName: true, small: true, noAlt: true }) + '</button>'; }).join('') +
         '</div></div><div class="fb" aria-live="polite"></div>';
       $all('.pick.q', matchBox).forEach(function (b) {
         b.addEventListener('click', function () {
@@ -234,9 +261,9 @@
         ? '<p class="small">The question wants…</p><p class="qtext">' + esc(cur.asks) + '</p><p class="small">Which formula? Say it out loud, then flip.</p>'
         : '<p class="small">Formula name</p><p class="qtext">' + esc(cur.name) + '</p><p class="small">What does it calculate, and what\'s the formula? Then flip.</p>';
       var back = '<p class="qtext">' + esc(cur.name) + verifyTag(cur) + '</p>' +
-        '<div class="card-f">' + esc(cur.formula) + '</div>' +
+        '<div class="formula-box">' + renderEq(cur, { noName: true }) + '</div>' +
         '<p><strong>Use it when the question wants:</strong> ' + esc(cur.asks) + '</p>' +
-        '<p class="small">Example: ' + esc(cur.example) + '</p>';
+        '<p class="small">Example:</p>' + renderEx(cur);
       fc.innerHTML = flipped ? back : front;
     }
     $('#fcFlip').addEventListener('click', function () { flipped = true; draw(); $('#fcGot').focus(); });

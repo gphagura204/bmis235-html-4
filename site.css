@@ -140,3 +140,41 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
   .hero { grid-template-columns: 1fr; }
   .hero .intro { order: 0; }
 }
+
+/* ---------- equations ---------- */
+.eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; font-size: 17px; line-height: 1.25; }
+.eq .term { font-weight: 600; }
+.eq .op { font-size: 22px; font-weight: 700; color: var(--gold); }
+.eq .lhs { font-weight: 700; color: var(--navy); }
+.frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; }
+.frac .num { padding: 0 8px 5px; border-bottom: 2.5px solid currentColor; font-weight: 600; }
+.frac .den { padding: 5px 8px 0; font-weight: 600; }
+.eq.alt { margin-top: 10px; font-size: 15px; opacity: 0.85; }
+.eq .or { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+.formula-box { background: var(--cream); border: 2px solid var(--navy); border-radius: 12px; padding: 16px 12px; margin: 10px 0; color: var(--navy); }
+.eq.ex { justify-content: flex-start; font-size: 15px; color: var(--ink); }
+.eq.ex .term, .eq.ex .frac { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-weight: 400; }
+.eq.ex .ans { background: var(--gold-soft); border-radius: 8px; padding: 3px 10px; font-weight: 700; }
+.small-eq { font-size: 13px; justify-content: flex-start; gap: 4px 6px; margin-top: 6px; }
+.small-eq .op { font-size: 16px; }
+.small-eq .frac .num { padding: 0 4px 3px; border-bottom-width: 2px; }
+.small-eq .frac .den { padding: 3px 4px 0; }
+
+/* ---------- clue guide layout ---------- */
+.jump { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 22px 0 10px; }
+.jump #jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { font-size: 14px; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; text-decoration: none; }
+.jump a:hover { border-color: var(--navy); }
+.group { margin: 26px 0; scroll-margin-top: 12px; }
+.group-head { border-left: 6px solid var(--gold); padding: 2px 0 2px 14px; margin-bottom: 12px; }
+.group-head h2 { margin: 2px 0 4px; font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; color: var(--navy); font-size: 22px; }
+.group-head p { margin: 0; color: var(--muted); }
+.group-head .ch, .card .ch { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.card h3 { font-size: 19px; }
+.facts { margin: 4px 0 0; display: grid; gap: 4px; }
+.facts dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 8px; }
+.facts dd { margin: 0; }
+.facts dd.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.link { text-decoration: none; background: #fff; border: 1px solid var(--navy); color: var(--navy); font-weight: 600; }
+.chip.link:hover { background: var(--gold-soft); }
+.pick .eq { pointer-events: none; }
