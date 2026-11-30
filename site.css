@@ -178,3 +178,7 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
 .chip.link { text-decoration: none; background: #fff; border: 1px solid var(--navy); color: var(--navy); font-weight: 600; }
 .chip.link:hover { background: var(--gold-soft); }
 .pick .eq { pointer-events: none; }
+.plines { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.plines dt { font-weight: 700; color: var(--navy); margin-top: 8px; }
+.plines dt:first-child { margin-top: 0; }
+.plines dd { margin: 1px 0 0; }
