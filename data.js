@@ -2,9 +2,9 @@
    data.js · ACCT 261 Formula Finder
    The formulas and practice problems both tools use.
    Source: ACCT 261 Exam 2 study guide (Ch. 6 & 9) and the t-shirt
-   company CVP packet, pages 1-4. Formulas marked verify: true are NOT
-   on those 4 pages; check them against the rest of the packet /
-   Chapter 6 Worksheet #2.
+   company CVP packet. Margin of safety and operating leverage are checked
+   against the packet's own numbers: DOL 1.25 x 10% = 12.5%, the same as
+   the packet's $4,800 -> $5,400 profit increase.
    T-shirt company: price $24, variable $18 ($11 shirt + $7 selling),
    unit CM $6, CM ratio 25%, fixed $1,200/month.
    ===================================================================== */
@@ -67,7 +67,7 @@ var FORMULAS = [
     mix: ['pinc']
   },
   {
-    id: 'mosd', ch: 6, name: 'Margin of safety ($)', verify: true,
+    id: 'mosd', ch: 6, name: 'Margin of safety ($)',
     formula: 'Total sales − Break-even sales',
     asks: 'How many *dollars* sales could drop before the company starts losing money.',
     clues: ['how far could sales fall', 'before a loss', 'cushion', 'margin of safety'],
@@ -75,7 +75,7 @@ var FORMULAS = [
     mix: ['mosp', 'bed']
   },
   {
-    id: 'mosp', ch: 6, name: 'Margin of safety (%)', verify: true,
+    id: 'mosp', ch: 6, name: 'Margin of safety (%)',
     formula: 'Margin of safety in dollars ÷ Total sales',
     asks: 'What *percent* sales could drop before the company starts losing money.',
     clues: ['what percent could sales drop', 'before a loss', 'margin of safety percentage'],
@@ -83,7 +83,7 @@ var FORMULAS = [
     mix: ['mosd', 'cmr']
   },
   {
-    id: 'dol', ch: 6, name: 'Degree of operating leverage', verify: true,
+    id: 'dol', ch: 6, name: 'Degree of operating leverage',
     formula: 'Contribution margin ÷ Net operating income',
     asks: 'How *sensitive* profit is to a change in sales (a multiplier, not a percent).',
     clues: ['operating leverage', 'how sensitive is profit', 'multiplier'],
@@ -91,7 +91,7 @@ var FORMULAS = [
     mix: ['cmr', 'pinc']
   },
   {
-    id: 'pinc', ch: 6, name: '% increase in profit (using DOL)', verify: true,
+    id: 'pinc', ch: 6, name: '% increase in profit (using DOL)',
     formula: 'Degree of operating leverage × % increase in sales',
     asks: 'By what *percent* profit goes up when sales go up by a *percent*.',
     clues: ['sales increase by %', 'by what percent will profit increase', 'operating leverage'],

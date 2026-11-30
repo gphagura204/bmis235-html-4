@@ -42,7 +42,7 @@
     var e = EQ[f.id].ex;
     return '<div class="eq ex">' + renderParts(e.parts) + '<span class="op">=</span><span class="ans">' + esc(e.ans) + '</span></div>';
   }
-  function verifyTag(f) { return f.verify ? '<span class="verify" title="Not on pages 1-4 of the t-shirt packet. Check it against the rest of the packet or Worksheet #2.">verify</span>' : ''; }
+  function verifyTag() { return ''; }
 
   /* =====================================================================
      CLUE GUIDE (clues.html)

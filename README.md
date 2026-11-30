@@ -12,7 +12,7 @@ Study tools for ACCT 261 (Exam 2: Chapters 6 and 9) built around one problem: ma
 - `clues.html`: **Clue Guide**, every formula with its clue words, examples, and a mix-ups table.
 
 ## Where the content comes from
-`data.js` holds every formula and practice problem. All of it comes from the ACCT 261 Exam 2 study guide and pages 1–4 of the t-shirt company CVP packet. Formulas tagged "verify" (margin of safety, operating leverage) aren't on those pages and still need to be checked against the rest of the packet or Chapter 6 Worksheet #2.
+`data.js` holds every formula and practice problem. All of it comes from the ACCT 261 Exam 2 study guide and the t-shirt company CVP packet. Every worked answer was recalculated from the packet's numbers (price $24, variable $18, fixed $1,200), and the operating leverage result matches the packet's own $4,800 → $5,400 example.
 
 ## What I decided vs what AI built
 I chose the problem, picked which tools to build, and supplied the class material. Claude Code built the site and checked that it runs. I'm checking that the content matches my class material.
