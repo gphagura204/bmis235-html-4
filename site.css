@@ -182,3 +182,5 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
 .plines dt { font-weight: 700; color: var(--navy); margin-top: 8px; }
 .plines dt:first-child { margin-top: 0; }
 .plines dd { margin: 1px 0 0; }
+.keys { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+kbd { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 12.5px; background: #fff; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; color: var(--ink); }

@@ -170,6 +170,13 @@
       });
       $('#again').addEventListener('click', start);
     }
+    // Keyboard shortcuts: Enter or → = next problem (once you've got it right)
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var nextBtn = $('#nextQ'), t = e.target;
+      if (t.tagName === 'A' || (t.tagName === 'BUTTON' && t !== nextBtn)) return;
+      if (nextBtn && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); nextBtn.click(); }
+    });
     $('#clearLog').addEventListener('click', function () {
       if (confirm('Delete all saved scores in this browser?')) { save(LOG_KEY, []); renderLog(); }
     });
@@ -268,9 +275,23 @@
         '<p class="small">Example:</p>' + renderEx(cur);
       fc.innerHTML = flipped ? back : front;
     }
-    $('#fcFlip').addEventListener('click', function () { flipped = true; draw(); $('#fcGot').focus(); });
-    $('#fcGot').addEventListener('click', next);
-    $('#fcAgain').addEventListener('click', function () { again.push(cur); next(); });
+    function flip() { if (cur && !flipped) { flipped = true; draw(); } }
+    function gotIt() { if (cur && flipped) next(); }
+    function showAgain() { if (cur && flipped) { again.push(cur); next(); } }
+    $('#fcFlip').addEventListener('click', flip);
+    $('#fcGot').addEventListener('click', gotIt);
+    $('#fcAgain').addEventListener('click', showAgain);
+    // Keyboard shortcuts: Space/Enter flip (then "got it"), → or 1 = got it, ← or 2 = show again
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || !cur) return;
+      var t = e.target;
+      // let Enter/Space work normally on links and on buttons that aren't the card buttons
+      if (t.tagName === 'A' || (t.tagName === 'BUTTON' && ['fcFlip', 'fcGot', 'fcAgain'].indexOf(t.id) === -1)) return;
+      var k = e.key;
+      if (k === ' ' || k === 'Enter') { e.preventDefault(); flipped ? gotIt() : flip(); }
+      else if (k === 'ArrowRight' || k === '1') { e.preventDefault(); gotIt(); }
+      else if (k === 'ArrowLeft' || k === '2') { e.preventDefault(); showAgain(); }
+    });
     $all('[data-mode]').forEach(function (b) {
       b.addEventListener('click', function () {
         mode = b.getAttribute('data-mode');
