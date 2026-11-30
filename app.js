@@ -20,6 +20,8 @@
   }
   function load(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  // *word* in the data = bold emphasis
+  function fmt(t) { return esc(t).replace(/\*([^*]+)\*/g, '<strong>$1</strong>'); }
   var OPS = { '−': 1, '×': 1, '+': 1, '÷': 1 };
   function renderParts(parts) {
     return parts.map(function (p) {
@@ -57,7 +59,7 @@
             '<h3>' + esc(f.name) + verifyTag(f) + '</h3>' +
             '<div class="formula-box">' + renderEq(f, { noName: true }) + '</div>' +
             '<dl class="facts">' +
-              '<dt>Use it when the question wants</dt><dd>' + esc(f.asks) + '</dd>' +
+              '<dt>Use it when the question wants</dt><dd>' + fmt(f.asks) + '</dd>' +
               '<dt>Clue words</dt><dd class="chips">' + f.clues.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</dd>' +
               '<dt>Example</dt><dd>' + renderEx(f) + '</dd>' +
               '<dt>Don\'t mix up with</dt><dd class="chips">' + f.mix.map(function (m) { return '<a class="chip link" href="#' + m + '">' + esc(formulaById(m).name) + '</a>'; }).join('') + '</dd>' +
@@ -129,7 +131,7 @@
             $all('.pick', drill).forEach(function (x) { x.disabled = true; });
             $('.qtext', drill).innerHTML = highlight(p.text, p.clues);
             $('.fb', drill).innerHTML =
-              '<div class="box good"><strong>' + (tried ? 'Got it.' : 'Correct!') + '</strong> The highlighted words are your clues. This problem wants: ' + esc(right.asks) +
+              '<div class="box good"><strong>' + (tried ? 'Got it.' : 'Correct!') + '</strong> The highlighted words are your clues. This problem wants: ' + fmt(right.asks) +
               verifyTag(right) + '<div class="formula-box">' + renderEq(right) + '</div>' +
               '<strong>Worked answer:</strong> ' + esc(p.work) + '</div>' +
               '<button class="btn" id="nextQ">' + (st.i + 1 < st.list.length ? 'Next problem →' : 'See my score') + '</button>';
@@ -141,7 +143,7 @@
             b.classList.add('wrong');
             b.disabled = true;
             var wrong = formulaById(id);
-            $('.fb', drill).innerHTML = '<div class="box bad"><strong>Not this one.</strong> ' + esc(wrong.name) + ' is for: ' + esc(wrong.asks) + ' Read the question again and try another.</div>';
+            $('.fb', drill).innerHTML = '<div class="box bad"><strong>Not this one.</strong> ' + esc(wrong.name) + ' is for: ' + fmt(wrong.asks) + ' Read the question again and try another.</div>';
           }
         });
       });
@@ -195,7 +197,7 @@
         '<div class="bar"><span>Round ' + (m.r + 1) + ' of ' + ROUNDS.length + ': ' + esc(R.title) + '</span><span id="mMiss">Misses: 0</span></div>' +
         '<p class="small">Click a question on the left, then the formula that answers it on the right.</p>' +
         '<div class="two-col"><div class="col" aria-label="Questions">' +
-        left.map(function (id) { return '<button class="pick q" data-id="' + id + '">' + esc(formulaById(id).asks) + '</button>'; }).join('') +
+        left.map(function (id) { return '<button class="pick q" data-id="' + id + '">' + fmt(formulaById(id).asks) + '</button>'; }).join('') +
         '</div><div class="col" aria-label="Formulas">' +
         right.map(function (id) { var f = formulaById(id); return '<button class="pick a" data-id="' + id + '"><strong>' + esc(f.name) + '</strong>' + renderEq(f, { noName: true, small: true, noAlt: true }) + '</button>'; }).join('') +
         '</div></div><div class="fb" aria-live="polite"></div>';
@@ -224,7 +226,7 @@
             $('#mMiss').textContent = 'Misses: ' + m.misses;
             b.classList.add('wrong');
             setTimeout(function () { b.classList.remove('wrong'); }, 700);
-            $('.fb', matchBox).innerHTML = '<div class="box bad">Not a match. ' + esc(formulaById(aid).name) + ' is for: ' + esc(formulaById(aid).asks) + '</div>';
+            $('.fb', matchBox).innerHTML = '<div class="box bad">Not a match. ' + esc(formulaById(aid).name) + ' is for: ' + fmt(formulaById(aid).asks) + '</div>';
           }
         });
       });
@@ -258,11 +260,11 @@
       $('#fcActions').hidden = !flipped;
       $('#fcFlip').hidden = flipped;
       var front = mode === 'situation'
-        ? '<p class="small">The question wants…</p><p class="qtext">' + esc(cur.asks) + '</p><p class="small">Which formula? Say it out loud, then flip.</p>'
+        ? '<p class="small">The question wants…</p><p class="qtext">' + fmt(cur.asks) + '</p><p class="small">Which formula? Say it out loud, then flip.</p>'
         : '<p class="small">Formula name</p><p class="qtext">' + esc(cur.name) + '</p><p class="small">What does it calculate, and what\'s the formula? Then flip.</p>';
       var back = '<p class="qtext">' + esc(cur.name) + verifyTag(cur) + '</p>' +
         '<div class="formula-box">' + renderEq(cur, { noName: true }) + '</div>' +
-        '<p><strong>Use it when the question wants:</strong> ' + esc(cur.asks) + '</p>' +
+        '<p><strong>Use it when the question wants:</strong> ' + fmt(cur.asks) + '</p>' +
         '<p class="small">Example:</p>' + renderEx(cur);
       fc.innerHTML = flipped ? back : front;
     }

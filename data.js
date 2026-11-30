@@ -13,7 +13,7 @@ var FORMULAS = [
   {
     id: 'ucm', ch: 6, name: 'Unit contribution margin',
     formula: 'Selling price per unit − Variable expenses per unit',
-    asks: 'How much each ONE unit adds toward fixed costs and profit.',
+    asks: 'How much each *one* unit adds toward fixed costs and profit.',
     clues: ['per unit', 'each additional unit', 'each one sold adds'],
     example: '$24 − $18 = $6 per t-shirt',
     mix: ['cmr']
@@ -21,7 +21,7 @@ var FORMULAS = [
   {
     id: 'cmr', ch: 6, name: 'CM ratio',
     formula: 'Contribution margin ÷ Sales   (or Unit CM ÷ Selling price per unit)',
-    asks: 'What PERCENT of each sales dollar is kept as contribution margin.',
+    asks: 'What *percent* of each sales dollar is kept as contribution margin.',
     clues: ['percent of each sales dollar', 'ratio', 'cents of every dollar'],
     example: '$6 ÷ $24 = 25%  (or $6,000 ÷ $24,000)',
     mix: ['ucm', 'dol']
@@ -29,7 +29,7 @@ var FORMULAS = [
   {
     id: 'beu', ch: 6, name: 'Break-even in units',
     formula: 'Fixed expenses ÷ Unit CM',
-    asks: 'How many UNITS to make exactly $0 profit.',
+    asks: 'How many *units* to make exactly $0 profit.',
     clues: ['how many units', 'break even', '$0 profit', 'cover all costs'],
     example: '$1,200 ÷ $6 = 200 t-shirts',
     mix: ['bed', 'tpu']
@@ -37,7 +37,7 @@ var FORMULAS = [
   {
     id: 'bed', ch: 6, name: 'Break-even in sales dollars',
     formula: 'Fixed expenses ÷ CM ratio',
-    asks: 'How many SALES DOLLARS to make exactly $0 profit.',
+    asks: 'How many *sales dollars* to make exactly $0 profit.',
     clues: ['sales dollars', 'sales revenue', 'break even', '$0 profit'],
     example: '$1,200 ÷ 25% = $4,800',
     mix: ['beu', 'tpd']
@@ -45,7 +45,7 @@ var FORMULAS = [
   {
     id: 'tpu', ch: 6, name: 'Target profit in units',
     formula: '(Target profit + Fixed expenses) ÷ Unit CM',
-    asks: 'How many UNITS to earn a specific profit (not $0).',
+    asks: 'How many *units* to earn a specific profit (not $0).',
     clues: ['how many units', 'earn a profit of', 'target profit', 'desired profit'],
     example: '($10,000 + $1,200) ÷ $6 = 1,866.67 → 1,867 t-shirts',
     mix: ['beu', 'tpd']
@@ -53,7 +53,7 @@ var FORMULAS = [
   {
     id: 'tpd', ch: 6, name: 'Target profit in sales dollars',
     formula: '(Target profit + Fixed expenses) ÷ CM ratio',
-    asks: 'How many SALES DOLLARS to earn a specific profit (not $0).',
+    asks: 'How many *sales dollars* to earn a specific profit (not $0).',
     clues: ['sales dollars', 'sales revenue', 'earn a profit of', 'target profit'],
     example: '($10,000 + $1,200) ÷ 25% = $44,800',
     mix: ['bed', 'tpu']
@@ -61,7 +61,7 @@ var FORMULAS = [
   {
     id: 'cmi', ch: 6, name: 'Increase in CM from more sales',
     formula: 'CM ratio × Increase in sales dollars',
-    asks: 'How much contribution margin (and profit, if fixed costs stay the same) goes up when sales DOLLARS go up.',
+    asks: 'How much contribution margin (and profit, if fixed costs stay the same) goes up when sales *dollars* go up.',
     clues: ['sales increase by $', 'how much will CM increase', 'fixed costs stay the same'],
     example: '25% × $2,400 more sales = $600 more CM (and $600 more profit)',
     mix: ['pinc']
@@ -69,7 +69,7 @@ var FORMULAS = [
   {
     id: 'mosd', ch: 6, name: 'Margin of safety ($)', verify: true,
     formula: 'Total sales − Break-even sales',
-    asks: 'How many DOLLARS sales could drop before the company starts losing money.',
+    asks: 'How many *dollars* sales could drop before the company starts losing money.',
     clues: ['how far could sales fall', 'before a loss', 'cushion', 'margin of safety'],
     example: '$24,000 − $4,800 = $19,200',
     mix: ['mosp', 'bed']
@@ -77,7 +77,7 @@ var FORMULAS = [
   {
     id: 'mosp', ch: 6, name: 'Margin of safety (%)', verify: true,
     formula: 'Margin of safety in dollars ÷ Total sales',
-    asks: 'What PERCENT sales could drop before the company starts losing money.',
+    asks: 'What *percent* sales could drop before the company starts losing money.',
     clues: ['what percent could sales drop', 'before a loss', 'margin of safety percentage'],
     example: '$19,200 ÷ $24,000 = 80%',
     mix: ['mosd', 'cmr']
@@ -85,7 +85,7 @@ var FORMULAS = [
   {
     id: 'dol', ch: 6, name: 'Degree of operating leverage', verify: true,
     formula: 'Contribution margin ÷ Net operating income',
-    asks: 'How SENSITIVE profit is to a change in sales (a multiplier, not a percent).',
+    asks: 'How *sensitive* profit is to a change in sales (a multiplier, not a percent).',
     clues: ['operating leverage', 'how sensitive is profit', 'multiplier'],
     example: '$6,000 ÷ $4,800 = 1.25',
     mix: ['cmr', 'pinc']
@@ -93,7 +93,7 @@ var FORMULAS = [
   {
     id: 'pinc', ch: 6, name: '% increase in profit (using DOL)', verify: true,
     formula: 'Degree of operating leverage × % increase in sales',
-    asks: 'By what PERCENT profit goes up when sales go up by a PERCENT.',
+    asks: 'By what *percent* profit goes up when sales go up by a *percent*.',
     clues: ['sales increase by %', 'by what percent will profit increase', 'operating leverage'],
     example: '1.25 × 10% = 12.5%  ($4,800 → $5,400)',
     mix: ['cmi', 'dol']
@@ -101,16 +101,16 @@ var FORMULAS = [
   /* ---------- Chapter 9 · Budgets ---------- */
   {
     id: 'plan', ch: 9, name: 'Planning (static) budget',
-    formula: 'Budget formula × PLANNED level of activity',
-    asks: 'The budget made BEFORE the period, using the activity you EXPECT.',
+    formula: 'Budget formula × *planned* level of activity',
+    asks: 'The budget made *before* the period, using the activity you *expect*.',
     clues: ['before the month', 'expected', 'planned'],
     example: '$3 × 1,000 expected hotel stays = $3,000',
     mix: ['flex']
   },
   {
     id: 'flex', ch: 9, name: 'Flexible budget',
-    formula: 'Budget formula × ACTUAL level of activity',
-    asks: 'What costs/revenue SHOULD have been for the activity that ACTUALLY happened. Used in variance reports.',
+    formula: 'Budget formula × *actual* level of activity',
+    asks: 'What costs/revenue *should* have been for the activity that *actually* happened. Used in variance reports.',
     clues: ['actual number of', 'after the month', 'should have been', 'variance report'],
     example: '$3 × 2,000 actual hotel stays = $6,000',
     mix: ['plan', 'var']
@@ -118,7 +118,7 @@ var FORMULAS = [
   {
     id: 'var', ch: 9, name: 'Revenue / spending variance',
     formula: 'Actual − Flexible budget',
-    asks: 'How far ACTUAL results were from the FLEXIBLE budget, and whether that is favorable (F) or unfavorable (U).',
+    asks: 'How far *actual* results were from the *flexible* budget, and whether that is favorable (F) or unfavorable (U).',
     clues: ['variance', 'favorable or unfavorable', 'actual cost was', 'actual revenue was'],
     example: 'Cost: actual $6,400 vs flexible $6,000 = $400 U (spent more than you should have).  Revenue: actual higher than flexible = F.',
     mix: ['flex']
