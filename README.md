@@ -1,6 +1,6 @@
 # HTML-4: Formula Finder
 **By:** Nihal (gphagura) · BMIS 235 · Path 2 (Full build)
-**Live site:** YOUR LIVE LINK (the `.pages.dev` link from Cloudflare)
+**Live site:** https://bmis235-html-4.gphagura.workers.dev/
 
 Study tools for ACCT 261 (Exam 2: Chapters 6 and 9) built around one problem: matching a word problem to the right formula. The problem statement and the "Did it work?" section are on the home page, in my own words.
 
