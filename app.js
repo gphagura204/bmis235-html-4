@@ -151,7 +151,7 @@
         '<p><button class="btn" id="again">Try again</button></p>';
       $('#again').addEventListener('click', start);
     }
-    // Keyboard shortcuts: Enter or → = next problem (once you've got it right)
+    // Keyboard: → (or Enter) = next problem, once you've got it right
     document.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var nextBtn = $('#nextQ'), t = e.target;
@@ -223,51 +223,35 @@
      ===================================================================== */
   var fc = $('#flash');
   if (fc) {
-    var deck = [], again = [], cur = null, flipped = false, mode = 'situation';
-    function newDeck() { deck = shuffle(FORMULAS); again = []; next(); }
-    function next() {
-      if (!deck.length && again.length) { deck = shuffle(again); again = []; }
-      cur = deck.shift() || null;
-      flipped = false;
-      draw();
-    }
+    // A simple deck you can browse: flip whenever you want, move with Previous / Next.
+    var deck = [], i = 0, flipped = false, mode = 'situation';
+    function newDeck() { deck = shuffle(FORMULAS); i = 0; flipped = false; draw(); }
+    function go(step) { i = (i + step + deck.length) % deck.length; flipped = false; draw(); }
+    function flip() { flipped = !flipped; draw(); }
     function draw() {
-      var left = deck.length + (cur ? 1 : 0);
-      $('#fcCount').textContent = cur ? (left + ' card' + (left === 1 ? '' : 's') + ' left' + (again.length ? ' · ' + again.length + ' to see again' : '')) : '';
-      if (!cur) {
-        fc.innerHTML = '<p class="qtext">Deck done. 🎉 You got through every formula.</p><button class="btn" id="fcRestart">Shuffle and go again</button>';
-        $('#fcRestart').addEventListener('click', newDeck);
-        $('#fcActions').hidden = true;
-        $('#fcFlip').hidden = true;
-        return;
-      }
-      $('#fcActions').hidden = !flipped;
-      $('#fcFlip').hidden = flipped;
+      var cur = deck[i];
+      $('#fcCount').textContent = 'Card ' + (i + 1) + ' of ' + deck.length;
+      $('#fcFlip').textContent = flipped ? 'Flip back' : 'Flip card';
       var front = mode === 'situation'
         ? '<p class="small">The question wants…</p><p class="qtext">' + fmt(cur.asks) + '</p><p class="small">Which formula? Say it out loud, then flip.</p>'
         : '<p class="small">Formula name</p><p class="qtext">' + esc(cur.name) + '</p><p class="small">What does it calculate, and what\'s the formula? Then flip.</p>';
-      var back = '<p class="qtext">' + esc(cur.name) + verifyTag(cur) + '</p>' +
+      var back = '<p class="qtext">' + esc(cur.name) + '</p>' +
         '<div class="formula-box">' + renderEq(cur, { noName: true }) + '</div>' +
         '<p><strong>Use it when the question wants:</strong> ' + fmt(cur.asks) + '</p>' +
         '<p class="small">Example:</p>' + renderEx(cur);
       fc.innerHTML = flipped ? back : front;
     }
-    function flip() { if (cur && !flipped) { flipped = true; draw(); } }
-    function gotIt() { if (cur && flipped) next(); }
-    function showAgain() { if (cur && flipped) { again.push(cur); next(); } }
+    $('#fcPrev').addEventListener('click', function () { go(-1); });
+    $('#fcNext').addEventListener('click', function () { go(1); });
     $('#fcFlip').addEventListener('click', flip);
-    $('#fcGot').addEventListener('click', gotIt);
-    $('#fcAgain').addEventListener('click', showAgain);
-    // Keyboard shortcuts: Space/Enter flip (then "got it"), → or 1 = got it, ← or 2 = show again
+    $('#fcShuffle').addEventListener('click', newDeck);
+    // Keyboard: Space = flip, ← / → = previous / next card
     document.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.metaKey || e.altKey || !cur) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       var t = e.target;
-      // let Enter/Space work normally on links and on buttons that aren't the card buttons
-      if (t.tagName === 'A' || (t.tagName === 'BUTTON' && ['fcFlip', 'fcGot', 'fcAgain'].indexOf(t.id) === -1)) return;
-      var k = e.key;
-      if (k === ' ' || k === 'Enter') { e.preventDefault(); flipped ? gotIt() : flip(); }
-      else if (k === 'ArrowRight' || k === '1') { e.preventDefault(); gotIt(); }
-      else if (k === 'ArrowLeft' || k === '2') { e.preventDefault(); showAgain(); }
+      if (e.key === ' ' && !(t.tagName === 'A' || t.tagName === 'BUTTON')) { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
     $all('[data-mode]').forEach(function (b) {
       b.addEventListener('click', function () {
