@@ -123,7 +123,7 @@
             $('.qtext', drill).innerHTML = highlight(p.text, p.clues);
             $('.fb', drill).innerHTML =
               '<div class="box good"><strong>' + (tried ? 'Got it.' : 'Correct!') + '</strong> The highlighted words are your clues. This problem wants: ' + fmt(right.asks) +
-              verifyTag(right) + '<div class="formula-box">' + renderEq(right) + '</div>' +
+              '<div class="formula-box"><div class="fname">' + esc(right.name) + '</div>' + renderEq(right, { noName: true }) + '</div>' +
               '<strong>Worked answer:</strong> ' + esc(p.work) + '</div>' +
               '<button class="btn" id="nextQ">' + (st.i + 1 < st.list.length ? 'Next problem →' : 'See how I did') + '</button>';
             $('#nextQ').addEventListener('click', function () { st.i++; show(); });

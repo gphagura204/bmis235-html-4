@@ -13,7 +13,7 @@ var FORMULAS = [
   {
     id: 'ucm', ch: 6, name: 'Unit contribution margin',
     formula: 'Selling price per unit − Variable expenses per unit',
-    asks: 'How much each *one* unit adds toward fixed costs and profit.',
+    asks: 'How much *each unit* sold adds toward fixed costs and profit.',
     clues: ['per unit', 'each additional unit', 'each one sold adds'],
     example: '$24 − $18 = $6 per t-shirt',
     mix: ['cmr']
@@ -110,7 +110,7 @@ var FORMULAS = [
   {
     id: 'flex', ch: 9, name: 'Flexible budget',
     formula: 'Budget formula × *actual* level of activity',
-    asks: 'What costs/revenue *should* have been for the activity that *actually* happened. Used in variance reports.',
+    asks: 'What costs and revenue *should* have been for the activity that *actually* happened. Used in variance reports.',
     clues: ['actual number of', 'after the month', 'should have been', 'variance report'],
     example: '$3 × 2,000 actual hotel stays = $6,000',
     mix: ['plan', 'var']

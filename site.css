@@ -127,18 +127,21 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
 }
 
 /* home: problem box beside the intro */
-.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; margin: 22px 0; align-items: start; }
-.hero .intro { order: -1; padding: 6px 4px; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin: 22px 0; align-items: start; }
+.hero .intro { padding: 6px 4px; }
 .hero .intro h2 { margin: 0 0 8px; color: var(--navy); }
 .problem-box { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--gold); border-radius: var(--radius); padding: 16px 18px; }
 .problem-box h2 { margin: 0 0 6px; font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; color: var(--navy); font-size: 18px; }
 .problem-box p { margin: 0; font-size: 16px; }
 .problem-box strong { color: var(--navy); }
 .toollist, .worklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.toollist a { font-weight: 700; margin-right: 4px; }
+.toollist li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.toollist li:last-child { border-bottom: 0; padding-bottom: 0; }
+.toollist li:first-child { padding-top: 0; }
+.toollist a { font-weight: 700; text-decoration: none; }
+.toollist a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
-  .hero .intro { order: 0; }
 }
 
 /* ---------- equations ---------- */
@@ -184,3 +187,7 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
 .plines dd { margin: 1px 0 0; }
 .keys { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
 kbd { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 12.5px; background: #fff; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+@media (max-width: 600px) {
+  .toollist li { grid-template-columns: 1fr; }
+}
+.formula-box .fname { text-align: center; font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--navy); }
