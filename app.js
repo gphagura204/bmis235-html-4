@@ -18,8 +18,8 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function load(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  // Scores are no longer saved; clear any old saved log from this browser.
+  try { localStorage.removeItem('ff-drill-log'); } catch (e) { /* storage blocked: nothing saved anyway */ }
   // *word* in the data = bold emphasis
   function fmt(t) { return esc(t).replace(/\*([^*]+)\*/g, '<strong>$1</strong>'); }
   var OPS = { '−': 1, '×': 1, '+': 1, '÷': 1 };
@@ -80,17 +80,8 @@
      ===================================================================== */
   var drill = $('#drill');
   if (drill) {
-    var LOG_KEY = 'ff-drill-log';
     var st = { list: [], i: 0, score: 0, missed: [] };
 
-    function renderLog() {
-      var log = load(LOG_KEY, []);
-      $('#logBox').innerHTML = log.length
-        ? '<table class="history"><thead><tr><th>#</th><th>Date</th><th>Score</th></tr></thead><tbody>' +
-          log.map(function (r, n) { return '<tr><td>' + (n + 1) + '</td><td>' + esc(r.date) + '</td><td>' + r.score + ' / ' + r.total + ' (' + Math.round(r.score / r.total * 100) + '%)</td></tr>'; }).join('') +
-          '</tbody></table>'
-        : '<p class="small">No scores saved yet. Finish a round and press "Save my score." Your first one is your "before."</p>';
-    }
     function highlight(text, clues) {
       var out = esc(text);
       clues.forEach(function (c) {
@@ -134,7 +125,7 @@
               '<div class="box good"><strong>' + (tried ? 'Got it.' : 'Correct!') + '</strong> The highlighted words are your clues. This problem wants: ' + fmt(right.asks) +
               verifyTag(right) + '<div class="formula-box">' + renderEq(right) + '</div>' +
               '<strong>Worked answer:</strong> ' + esc(p.work) + '</div>' +
-              '<button class="btn" id="nextQ">' + (st.i + 1 < st.list.length ? 'Next problem →' : 'See my score') + '</button>';
+              '<button class="btn" id="nextQ">' + (st.i + 1 < st.list.length ? 'Next problem →' : 'See how I did') + '</button>';
             $('#nextQ').addEventListener('click', function () { st.i++; show(); });
             $('#nextQ').focus();
           } else {
@@ -157,17 +148,7 @@
               return '<li>You picked <strong>' + esc(formulaById(m.picked).name) + '</strong>, but it needed <strong>' + esc(formulaById(m.problem.answer).name) + '</strong>. <a href="clues.html#' + m.problem.answer + '">See the clues →</a></li>';
             }).join('') + '</ul>'
           : '<p>No mix-ups this round. 🎉</p>') +
-        '<p><button class="btn" id="saveScore">Save my score</button> <button class="btn ghost" id="again">Try again</button></p>' +
-        '<p class="small" id="saveMsg"></p>';
-      $('#saveScore').addEventListener('click', function () {
-        var log = load(LOG_KEY, []);
-        log.push({ date: new Date().toLocaleString(), score: st.score, total: total });
-        $('#saveMsg').textContent = save(LOG_KEY, log)
-          ? 'Saved. Scores are kept in this browser only, so take a screenshot of the log for your "Did it work?" section.'
-          : 'Your browser blocked saving. Write the score down or take a screenshot instead.';
-        $('#saveScore').disabled = true;
-        renderLog();
-      });
+        '<p><button class="btn" id="again">Try again</button></p>';
       $('#again').addEventListener('click', start);
     }
     // Keyboard shortcuts: Enter or → = next problem (once you've got it right)
@@ -177,10 +158,6 @@
       if (t.tagName === 'A' || (t.tagName === 'BUTTON' && t !== nextBtn)) return;
       if (nextBtn && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); nextBtn.click(); }
     });
-    $('#clearLog').addEventListener('click', function () {
-      if (confirm('Delete all saved scores in this browser?')) { save(LOG_KEY, []); renderLog(); }
-    });
-    renderLog();
     start();
   }
 
