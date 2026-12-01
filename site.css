@@ -39,21 +39,8 @@ nav.menu a[aria-current="page"] { background: #ebe9df; }
 section.block { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 22px 0; }
 section.block > h2 { margin: 0 0 12px; font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; color: var(--navy); font-size: 22px; }
 .problem { border-left: 6px solid var(--gold); }
-.lines { margin: 0; display: grid; gap: 12px; }
-.lines dt { font-weight: 700; color: var(--navy); }
-.lines dd { margin: 2px 0 0; }
 
-/* placeholders for the parts the student must write */
-.todo { display: block; border: 2px dashed var(--bad); background: var(--bad-bg); color: #7a2018; border-radius: 10px; padding: 8px 12px; font-size: 15px; }
-.todo::before { content: "✏️ Your words (no AI): "; font-weight: 700; }
 
-/* tool cards on home */
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.tool { border: 2px solid var(--navy); border-radius: 12px; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
-.tool h3 { margin: 0; }
-.tool h3 a { text-decoration: none; }
-.tool p { margin: 0; }
-.tool .go { align-self: flex-start; margin-top: auto; }
 
 .btn { display: inline-block; font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--navy); background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 10px; text-decoration: none; }
 .btn:hover { background: var(--navy-2); }
@@ -68,13 +55,9 @@ section.block > h2 { margin: 0 0 12px; font-family: "Bungee", "Arial Black", san
 .card:target { outline: 3px solid var(--gold); }
 .card h3 { margin: 0 0 6px; color: var(--navy); font-size: 18px; }
 .card .ch { float: right; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--cream); border-radius: 6px; padding: 2px 8px; }
-.card .f { font-family: "JetBrains Mono", Menlo, Consolas, monospace; background: var(--navy); color: #ebe9df; padding: 8px 10px; border-radius: 8px; font-size: 14px; margin: 8px 0; }
-.card .asks { font-weight: 600; margin: 4px 0; }
 .card .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
 .chip { font-size: 13px; background: var(--gold-soft); border-radius: 999px; padding: 2px 10px; }
 .card .ex { font-size: 15px; color: var(--muted); margin: 6px 0; }
-.card .mix { font-size: 14px; margin: 6px 0 0; }
-.verify { display: inline-block; font-size: 12px; font-weight: 700; color: #7a4b00; background: #fff1d6; border: 1px solid #e8c57a; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
 table.pairs { width: 100%; border-collapse: collapse; font-size: 15px; }
 table.pairs th, table.pairs td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.pairs th { background: var(--cream); }
@@ -95,15 +78,12 @@ table.pairs th { background: var(--cream); }
 .fb .box { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; }
 .fb .good { background: var(--good-bg); }
 .fb .bad { background: var(--bad-bg); }
-.fb .f { font-family: "JetBrains Mono", Menlo, Consolas, monospace; }
-.history { width: 100%; border-collapse: collapse; font-size: 15px; }
-.history th, .history td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .small { font-size: 14px; color: var(--muted); }
 
 footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 760px) {
-  .tools, .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
   .pickgrid { grid-template-columns: 1fr 1fr; }
   section.block { padding: 16px; }
   .qtext { font-size: 18px; }
@@ -119,7 +99,6 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--m
 
 /* flashcards */
 .flashcard { min-height: 220px; border: 2px solid var(--navy); border-radius: 14px; padding: 18px 20px; background: #fff; }
-.card-f { font-family: "JetBrains Mono", Menlo, Consolas, monospace; background: var(--navy); color: #ebe9df; padding: 10px 12px; border-radius: 8px; margin: 8px 0 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 
 @media (max-width: 600px) {

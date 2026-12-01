@@ -8,7 +8,7 @@ Study tools for ACCT 261 (Exam 2: Chapters 6 and 9) built around one problem: ma
 - `index.html`: the problem, links to every tool, and "Did it work?"
 - `drill.html`: **Which Formula?** multiple choice on 17 word problems, with a list of your mix-ups at the end of each round.
 - `match.html`: **Formula Match** pairs game, in rounds of formulas that get mixed up.
-- `cards.html`: **Flashcards**, situation → formula, with missed cards repeated.
+- `cards.html`: **Flashcards**, situation → formula; browse with Previous/Next and flip when you want.
 - `clues.html`: **Clue Guide**, every formula with its clue words, examples, and a mix-ups table.
 
 ## Where the content comes from

@@ -42,7 +42,6 @@
     var e = EQ[f.id].ex;
     return '<div class="eq ex">' + renderParts(e.parts) + '<span class="op">=</span><span class="ans">' + esc(e.ans) + '</span></div>';
   }
-  function verifyTag() { return ''; }
 
   /* =====================================================================
      CLUE GUIDE (clues.html)
@@ -56,7 +55,7 @@
         '<div class="cards">' + g.ids.map(function (id) {
           var f = formulaById(id);
           return '<article class="card" id="' + f.id + '">' +
-            '<h3>' + esc(f.name) + verifyTag(f) + '</h3>' +
+            '<h3>' + esc(f.name) + '</h3>' +
             '<div class="formula-box">' + renderEq(f, { noName: true }) + '</div>' +
             '<dl class="facts">' +
               '<dt>Use it when the question wants</dt><dd>' + fmt(f.asks) + '</dd>' +
